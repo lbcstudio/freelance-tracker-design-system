@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "freelancetracker-design-system",
+      "version": "0.1.0",
+      "title": "FreelanceTracker Design System"
+    },
+    "tools": [
+      {
+        "name": "search_components",
+        "title": "Search components",
+        "description": "Search FreelanceTracker design-system components by name, category, purpose or Polish/English keyword. Empty query lists all.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keywords, e.g. 'status badge', 'wybór daty', 'budżet'. Empty string lists everything."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_component",
+        "title": "Get component",
+        "description": "Get a component's TypeScript import and signature, props table, classes, tokens, states, DO/DON'T rules and SwiftUI equivalent.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exact component name, e.g. 'Segmented' or 'BudgetBar'."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_tokens",
+        "title": "Get tokens",
+        "description": "List design tokens (CSS variable, value, Tailwind usage). Optional category: colors, project-colors, timer, chart, radius, typography, gradients, shadows, utilities.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "category": {
+              "description": "One of: colors, project-colors, timer, chart, radius, typography, gradients, shadows, utilities. Omit for all.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "check_pattern",
+        "title": "Check pattern",
+        "description": "Before coding new UI, describe it here to check whether a matching component or view pattern already exists.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What you plan to build, e.g. 'pigułka statusu zadania' or 'progress bar for project budget'."
+            }
+          },
+          "required": [
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
