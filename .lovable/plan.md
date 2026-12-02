@@ -18,6 +18,8 @@ Jedno źródło prawdy dla wyglądu FreelanceTracker: katalog komponentów skopi
   3. tabela propsów (nazwa, typ, domyślna, opis),
   4. macierz stanów Normal / Hover / Active / Focus / Disabled (stany wymuszane klasami/atrybutami),
   5. DO / DON'T (np. nie `text-white`, `bg-black`, surowych hexów – używać tokenów).
+  Zakładki: **React** (powyższe) i **SwiftUI**: odpowiednik struktury `View`, tabela mapowania propsów React → parametry SwiftUI (typ Swift, domyślna wartość, np. `onChange` → `@Binding`), gotowy snippet do wklejenia w Xcode (z przyciskiem Kopiuj), korzystający z wygenerowanych tokenów.
+- `/export` – generator eksportu tokenów: podgląd i pobranie `Tokens.swift` (Color, gradienty, radius, typografia, kolory projektów i timera jako statyczne stałe; oklch przeliczone na sRGB) oraz `Assets.xcassets` jako ZIP (colorset `Contents.json` dla każdego koloru).
 - `/patterns` – gotowe wzorce z ds-patterns (wiersze ios-group, KV, nagłówki stron, puste stany).
 
 Wygląd showcase'u = te same tokeny i Manrope, więc sam katalog wygląda jak FreelanceTracker.
@@ -26,6 +28,7 @@ Wygląd showcase'u = te same tokeny i Manrope, więc sam katalog wygląda jak Fr
 Endpoint `/mcp`, publiczny bez logowania (dostęp dla każdego w internecie; udostępnia wyłącznie komponenty, tokeny i wzorce design systemu), narzędzia tylko do odczytu, dane z rejestru w kodzie:
 - `search_components(query)` – dopasowanie po nazwie, kategorii, opisie, tagach.
 - `get_component(name)` – import, sygnatura TS, propsy, użyte klasy/tokeny, stany, DO/DON'T, kod źródłowy.
+- `get_component` zwraca też specyfikację i snippet SwiftUI.
 - `get_tokens(category?)` – colors, radius, typography, gradients, shadows, project-colors, timer.
 - `check_pattern(description)` – zwraca pasujące istniejące komponenty/wzorce z oceną i rekomendacją „użyj X” lub „brak – można tworzyć nowy, zgodnie z tokenami”.
 Plus narzędzia WebMCP w przeglądarce (wyszukiwanie/otwarcie komponentu) obok serwera.
@@ -36,7 +39,8 @@ Po publikacji agent w FreelanceTracker podłącza `https://<adres>/mcp`.
 - Komponenty zależne od bazy/hooków (timer mutacje, pickery klientów/projektów, `@/lib/data`, `t` z i18n) dostają lekkie stuby (dane demo, no-op zapisy) – wygląd bez zmian, bez Lovable Cloud.
 - Rejestr `src/lib/registry/` (jeden plik na komponent: metadane, propsy, stany, reguły, źródło jako tekst `?raw`) wspólny dla UI i MCP.
 - MCP: `@lovable.dev/mcp-js` + `zod`, `mcpPlugin()` w vite.config, narzędzia w `src/lib/mcp/tools/`, ekstrakcja manifestu.
-- Testy: wyszukiwanie i check_pattern na rejestrze.
+- Rejestr ma pole `swiftui` (nazwa View, mapowanie propsów, snippet); konwersja oklch→sRGB we wspólnym module, ZIP generowany w przeglądarce.
+- Testy: konwersja oklch→sRGB, wyszukiwanie i check_pattern na rejestrze.
 
 ## Optional ideas
 - Diff tokenów z plikiem unified-tokens.css, gdy zostanie wgrany.
