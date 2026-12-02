@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- MCP server (`src/lib/mcp/`) requires Supabase OAuth (`auth.oauth.issuer`, direct supabase.co issuer); never revert to public. Why: security finding on unauthenticated MCP.
+- Copied FreelanceTracker components import `@/lib/demo-supabase` (no-op stub) and `@/lib/ft-db-types`, never the real Cloud client. Why: showcase previews must not touch the backend.
+- Design-system data (components, tokens, patterns) lives in `src/lib/ds/` and is shared by UI and MCP. Why: single source of truth.

@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import type { Tables } from "@/integrations/supabase/types";
+import { supabase } from "@/lib/demo-supabase";
+import type { Tables } from "@/lib/ft-db-types";
 
 export type Client = Tables<"clients">;
 export type Project = Tables<"projects">;

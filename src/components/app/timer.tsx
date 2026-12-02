@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Play, Square } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/demo-supabase";
 import { activeTimerQuery } from "@/lib/data";
 import { formatHMS } from "@/lib/time";
 import { Button } from "@/components/ui/button";

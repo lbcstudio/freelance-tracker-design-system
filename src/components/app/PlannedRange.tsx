@@ -11,7 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { pickRangeDay } from "@/lib/planned";
 import { formatDate } from "@/lib/format";
 import { todayKey } from "@/lib/data";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/demo-supabase";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
 

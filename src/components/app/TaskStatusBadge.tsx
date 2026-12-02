@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { StatusBadge } from "@/components/app/ui";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/demo-supabase";
 import { settingsQuery, statusChangePatch, TASK_STATUSES, type Task } from "@/lib/data";
 import { t } from "@/lib/i18n";
 

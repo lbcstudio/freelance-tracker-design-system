@@ -24,7 +24,7 @@ export const Route = createFileRoute("/components/$name")({
       : { meta: [{ title: "Komponent — FreelanceTracker Design System" }, { name: "robots", content: "noindex" }] },
   component: ComponentPage,
   notFoundComponent: () => (
-    <div className="ios-group"><div className="px-5 py-4 text-muted-foreground">Nie ma takiego komponentu. <Link to="/components" className="text-primary">Wróć do listy</Link></div></div>
+    <div className="ios-group"><div className="px-5 py-4 text-muted-foreground">Nie ma takiego komponentu. <Link to="/components" search={{ q: "", cat: "" }} className="text-primary">Wróć do listy</Link></div></div>
   ),
   errorComponent: () => <div className="ios-group"><div className="px-5 py-4 text-destructive">Nie udało się wczytać komponentu.</div></div>,
 });
@@ -50,7 +50,7 @@ function ComponentPage() {
   return (
     <div className="space-y-8">
       <div>
-        <Link to="/components" className="-ml-1.5 mb-2 inline-flex items-center text-[17px] text-primary"><ChevronLeft className="size-6" />Komponenty</Link>
+        <Link to="/components" search={{ q: "", cat: "" }} className="-ml-1.5 mb-2 inline-flex items-center text-[17px] text-primary"><ChevronLeft className="size-6" />Komponenty</Link>
         <PageTitle title={doc.name} subtitle={`${doc.category} · ${doc.file}`} />
         <p className="-mt-4 max-w-3xl text-[15px] text-foreground/85">{doc.description}</p>
       </div>

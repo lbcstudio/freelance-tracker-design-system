@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { DateFieldTrigger, datePopoverClassName } from "@/components/app/DatePicker";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/demo-supabase";
 import { todayKey } from "@/lib/data";
 import { deadlineUrgent } from "@/lib/planned";
 import { cn } from "@/lib/utils";
