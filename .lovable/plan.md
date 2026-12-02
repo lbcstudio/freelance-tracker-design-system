@@ -23,7 +23,7 @@ Jedno źródło prawdy dla wyglądu FreelanceTracker: katalog komponentów skopi
 Wygląd showcase'u = te same tokeny i Manrope, więc sam katalog wygląda jak FreelanceTracker.
 
 ## MCP
-Endpoint `/mcp`, narzędzia tylko do odczytu, dane z rejestru w kodzie:
+Endpoint `/mcp`, publiczny bez logowania (dostęp dla każdego w internecie; udostępnia wyłącznie komponenty, tokeny i wzorce design systemu), narzędzia tylko do odczytu, dane z rejestru w kodzie:
 - `search_components(query)` – dopasowanie po nazwie, kategorii, opisie, tagach.
 - `get_component(name)` – import, sygnatura TS, propsy, użyte klasy/tokeny, stany, DO/DON'T, kod źródłowy.
 - `get_tokens(category?)` – colors, radius, typography, gradients, shadows, project-colors, timer.
