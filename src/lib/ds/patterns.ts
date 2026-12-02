@@ -1,0 +1,19 @@
+import type { PatternDoc } from "./types";
+
+// Hand-styled patterns found in FreelanceTracker views (ds-patterns.tsx).
+export const PATTERNS: PatternDoc[] = [
+  { name: "Karta zadania", description: "Kafelek zadania na liście/kanbanie/kalendarzu: glass-card, nazwa, tagi projekt/klient, status, termin.", tags: ["karta", "zadanie", "task card", "kafelek", "kanban"], useComponents: ["StatusBadge", "TaskDeadline", "PlannedChip"], classes: "glass-card rounded-2xl p-3 + data-project-color", where: "zadania / TodayTasks / kalendarz" },
+  { name: "Wiersz zadania (lista)", description: "Wiersz listy zadań w ios-group z kółkiem ukończenia, nazwą i metadanymi.", tags: ["wiersz", "lista", "zadanie", "row"], useComponents: ["Row", "StatusBadge"], classes: "ios-group > Row", where: "praca.zadania.index.tsx" },
+  { name: "Kafelek KPI", description: "Kafelek z liczbą/kwotą i opisem (dashboard, cele roczne, kolumna kanban).", tags: ["kpi", "statystyka", "kafelek", "dashboard", "cel"], useComponents: [], classes: "glass-card p-4 + font-mono tabular-nums", where: "podsumowanie / zadania" },
+  { name: "Blok kalendarza", description: "Blok zadania w siatce kalendarza w kolorze projektu.", tags: ["kalendarz", "blok", "event", "plan"], useComponents: [], classes: "rounded-lg bg-project/20 border-l-2 border-project", where: "kalendarz.tsx" },
+  { name: "Przycisk start/stop timera", description: "Okrągły przycisk Play/Square w timer-primary / timer-stop.", tags: ["timer", "start", "stop", "play", "przycisk"], useComponents: ["Button"], classes: "rounded-full bg-timer-primary text-timer-primary-foreground / bg-timer-stop", where: "lista / kanban / dziś" },
+  { name: "Kółko ukończenia", description: "Okrągły checkbox ukończenia zadania (Circle → Check w success).", tags: ["ukończenie", "checkbox", "done", "kółko", "zadanie"], useComponents: [], classes: "size-5 rounded-full border border-border, done: bg-success text-background", where: "zadania / kalendarz" },
+  { name: "Nawigacja okresu", description: "Strzałki poprzedni/następny + etykieta okresu (tydzień, rok).", tags: ["nawigacja", "kalendarz", "rok", "tydzień", "strzałki", "okres"], useComponents: ["Button"], classes: "Button variant=ghost size=icon + ChevronLeft/Right", where: "kalendarz / podsumowanie" },
+  { name: "Tagi projekt/klient", description: "Pigułki z kropką koloru projektu i nazwą klienta.", tags: ["tag", "projekt", "klient", "pigułka", "chip", "metadane"], useComponents: ["PlannedChip"], classes: "inline-flex h-6 rounded-full border px-2 text-xs + data-project-color + bg-project", where: "zadania / kalendarz" },
+  { name: "Przełącznik widoku", description: "Wybór lista/kanban/presety dat.", tags: ["przełącznik", "widok", "lista", "kanban", "filtr", "tabs"], useComponents: ["Segmented", "TaskDateFilter"], classes: "Segmented", where: "ui.tsx / zadania" },
+  { name: "Wiersz finansów", description: "Wiersz faktury/kosztu z kwotą po prawej w font-mono.", tags: ["finanse", "faktura", "kwota", "koszt", "wiersz"], useComponents: ["Row", "EditableKV"], classes: "ios-group > KV + font-mono tabular-nums", where: "finanse / finance.tsx" },
+  { name: "Nagłówki", description: "Nagłówek strony, roku i sekcji.", tags: ["nagłówek", "tytuł", "sekcja", "heading"], useComponents: ["PageTitle"], classes: "PageTitle / SectionLabel", where: "ui.tsx / podsumowanie" },
+  { name: "Edycja w miejscu", description: "Pole edycji inline zamiast stałego Inputa.", tags: ["edycja", "inline", "pole", "input"], useComponents: ["InlineEdit", "EditableKV"], classes: "InlineEdit", where: "inline.tsx" },
+  { name: "Pasek budżetu", description: "Zużycie budżetu projektu.", tags: ["budżet", "progress", "pasek", "postęp"], useComponents: ["BudgetBar"], classes: "BudgetBar", where: "projekty" },
+  { name: "Pusty stan", description: "Komunikat gdy lista jest pusta.", tags: ["pusty", "empty", "brak"], useComponents: ["Empty"], classes: "Empty", where: "ui.tsx" },
+];
